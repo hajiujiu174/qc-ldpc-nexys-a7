@@ -1,0 +1,80 @@
+[
+  {
+    "frame": 0,
+    "name": "clean_ties",
+    "limit": 10,
+    "early_stop": true,
+    "converged": true,
+    "iterations": 1,
+    "compute_cycles": 5184,
+    "write_cycles": 2376,
+    "cycles": 7776,
+    "hard_input_errors": 0,
+    "output_info_errors": 0
+  },
+  {
+    "frame": 1,
+    "name": "single_flip_zero",
+    "limit": 10,
+    "early_stop": true,
+    "converged": true,
+    "iterations": 1,
+    "compute_cycles": 5184,
+    "write_cycles": 2376,
+    "cycles": 7776,
+    "hard_input_errors": 3,
+    "output_info_errors": 0
+  },
+  {
+    "frame": 2,
+    "name": "early_stop_off",
+    "limit": 3,
+    "early_stop": false,
+    "converged": true,
+    "iterations": 3,
+    "compute_cycles": 15552,
+    "write_cycles": 7128,
+    "cycles": 22896,
+    "hard_input_errors": 0,
+    "output_info_errors": 0
+  },
+  {
+    "frame": 3,
+    "name": "all_zero_llr",
+    "limit": 10,
+    "early_stop": true,
+    "converged": true,
+    "iterations": 1,
+    "compute_cycles": 5184,
+    "write_cycles": 2376,
+    "cycles": 7776,
+    "hard_input_errors": 0,
+    "output_info_errors": 0
+  },
+  {
+    "frame": 4,
+    "name": "awgn_converged",
+    "limit": 4,
+    "early_stop": true,
+    "converged": true,
+    "iterations": 4,
+    "compute_cycles": 20736,
+    "write_cycles": 9504,
+    "cycles": 30456,
+    "hard_input_errors": 73,
+    "output_info_errors": 0
+  },
+  {
+    "frame": 5,
+    "name": "awgn_iteration_limit",
+    "limit": 1,
+    "early_stop": true,
+    "converged": false,
+    "iterations": 1,
+    "compute_cycles": 5184,
+    "write_cycles": 2376,
+    "cycles": 7776,
+    "hard_input_errors": 73,
+    "output_info_errors": 12
+  }
+]

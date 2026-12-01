@@ -1,0 +1,88 @@
+#-----------------------------------------------------------
+# Vivado v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Fri Nov 27 13:56:43 2026
+# Process ID         : <process-id>
+# Current directory  : <work-dir>
+# Command line       : vivado.exe -mode batch -source verify_qc.tcl -nojournal -log jtag_verify.log -tclargs 5600
+# Log file           : <work-dir>/jtag_verify.log
+# Journal file       :
+# Running On         : <host>
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : Intel(R) Core(TM) i7-14650HX
+# CPU Frequency      : 2419 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 24
+# Host memory        : 34124 MB
+# Swap memory        : 9673 MB
+# Total Virtual      : 43798 MB
+# Available Virtual  : 3632 MB
+#-----------------------------------------------------------
+source verify_qc.tcl
+# set_param labtools.enable_cs_server false
+# proc scan_hex {value} {
+#     set h [string trim $value]
+#     regsub -nocase {^0x} $h {} h
+#     if {![regexp {^[0-9A-Fa-f]+$} $h]} {error "Unexpected scan response: $value"}
+#     return [expr 0x$h]
+# }
+# proc cell {value index} {
+#     return [expr {($value >> $index) & 1}]
+# }
+# open_hw_manager
+# connect_hw_server -url TCP:127.0.0.1:[lindex $argv 0]
+INFO: [Labtools 27-2285] Connecting to hw_server url TCP:127.0.0.1:5600
+# set targets [get_hw_targets -quiet]
+# if {[llength $targets] != 1 || ![string match -nocase *<board-serial>* [lindex $targets 0]]} {
+#     error "Expected the same Digilent target as during programming"
+# }
+# open_hw_target -jtag_mode on [lindex $targets 0]
+INFO: [Labtoolstcl 44-466] Opening hw_target 127.0.0.1:5600/xilinx_tcf/Digilent/<board-serial>
+INFO: [Labtoolstcl 44-467] Setting hw_target 127.0.0.1:5600/xilinx_tcf/Digilent/<board-serial> into jtag_mode
+# run_state_hw_jtag RESET
+# run_state_hw_jtag IDLE
+# scan_ir_hw_jtag -tdi 09 6
+# set id [scan_dr_hw_jtag -tdi 00000000 32]
+# puts "QC_IDCODE $id"
+QC_IDCODE 13631093
+# if {([scan_hex $id] & 0x0fffffff) != 0x03631093} {error "JTAG scan got the wrong device ID"}
+# scan_ir_hw_jtag -tdi 01 6
+# set outputs_expected {1 1 0 0}
+# for {set i 0} {$i < 3} {incr i} {
+#     set tdo [scan_dr_hw_jtag -tdi [string repeat 0 248] 989]
+#     set bits [scan_hex $tdo]
+#     set output_values {}
+#     set pad_values {}
+#     set tristates {}
+#     foreach output_index {725 689 728 635} {
+#         lappend output_values [cell $bits $output_index]
+#         lappend pad_values [cell $bits [expr {$output_index + 1}]]
+#         lappend tristates [cell $bits [expr {$output_index - 1}]]
+#     }
+#     set done [cell $bits 13]
+#     set resetn [cell $bits 816]
+#     puts "QC_SAMPLE_RAW $tdo"
+#     puts "QC_SAMPLE $i LED0_TO_LED3=$pad_values OUTPUT_DATA=$output_values TRISTATE=$tristates DONE=$done CPU_RESETN=$resetn"
+#     if {$output_values ne $outputs_expected || $pad_values ne $outputs_expected ||
+#         $tristates ne {0 0 0 0} || !$done || !$resetn} {
+#         error "The FPGA self-test status did not match the expected pass pattern"
+#     }
+#     after 100
+# }
+QC_SAMPLE_RAW 001b6db6db6db6db6db6dbefb6db6db6db6db6db6fb7dbedb6db6db6dfefb6db7c67fb6db7fefdb7ff7dbfdb63b6db6dffdf6dbedffdb6dffff6db6db6db6db6db6db6db6db6db6db6db6db6c000000036db6db7dbedb7ff6dbefb6db6db6db6dbefb6db6db6db6db6db6db6db6db6db6db6db6db6d8000000002dcf
+QC_SAMPLE 0 LED0_TO_LED3=1 1 0 0 OUTPUT_DATA=1 1 0 0 TRISTATE=0 0 0 0 DONE=1 CPU_RESETN=1
+QC_SAMPLE_RAW 001b6db6db6db6db6db6dbefb6db6db6db6db6db6fb7dbedb6db6db6dfefb6db7c67fb6db7fefdb7ff7dbfdb63b6db6dffdf6dbedffdb6dffff6db6db6db6db6db6db6db6db6db6db6db6db6c000000036db6db7dbedb7ff6fbefb6db6db6db6dbefb6db6db6db6db6db6db6db6db6db6db6db6db6d8000000002dcf
+QC_SAMPLE 1 LED0_TO_LED3=1 1 0 0 OUTPUT_DATA=1 1 0 0 TRISTATE=0 0 0 0 DONE=1 CPU_RESETN=1
+QC_SAMPLE_RAW 001b6db6db6db6db6db6dbefb6db6db6db6db6db6fb7dbedb6db6db6dfefb6db7c67fb6db7fefdb7ff7dbfdb63b6db6dffdf6dbedffdb6dffff6db6db6db6db6db6db6db6db6db6db6db6db6c000000036db6db7dbedb7ff6dbefb6db6db6db6dbefb6db6db6db6db6db6db6db6db6db6db6db6db6d8000000002dcf
+QC_SAMPLE 2 LED0_TO_LED3=1 1 0 0 OUTPUT_DATA=1 1 0 0 TRISTATE=0 0 0 0 DONE=1 CPU_RESETN=1
+# run_state_hw_jtag RESET
+# close_hw_target
+INFO: [Labtoolstcl 44-464] Closing hw_target 127.0.0.1:5600/xilinx_tcf/Digilent/<board-serial>
+# disconnect_hw_server
+# close_hw_manager
+# puts "QC_BOARD_SELFTEST_PASS"
+QC_BOARD_SELFTEST_PASS
+INFO: [Common 17-206] Exiting Vivado at Fri Nov 27 13:56:59 2026...

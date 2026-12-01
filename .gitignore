@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+.Xil/
+xsim.dir/
+*.jou
+/*.log

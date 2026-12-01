@@ -1,0 +1,37 @@
+#-----------------------------------------------------------
+# xsim v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Fri Nov 27 12:07:46 2026
+# Process ID         : <process-id>
+# Current directory  : <work-dir>
+# Command line       : xsim.exe -mode tcl -source {xsim.dir/qc_ldpc_sim/xsim_script.tcl}
+# Log file           : <work-dir>/xsim.log
+# Journal file       : <work-dir>\xsim.jou
+# Running On         : <host>
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : Intel(R) Core(TM) i7-14650HX
+# CPU Frequency      : 2419 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 24
+# Host memory        : 34124 MB
+# Swap memory        : 8589 MB
+# Total Virtual      : 42714 MB
+# Available Virtual  : 6105 MB
+#-----------------------------------------------------------
+source xsim.dir/qc_ldpc_sim/xsim_script.tcl
+# xsim {qc_ldpc_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+FRAME 0 PASS syndrome=1 iter=1 cycles=7776 compute=5184 write=2376 input_wait=0
+FRAME 1 PASS syndrome=1 iter=1 cycles=7782 compute=5184 write=2376 input_wait=6
+FRAME 2 PASS syndrome=1 iter=3 cycles=22896 compute=15552 write=7128 input_wait=0
+FRAME 3 PASS syndrome=1 iter=1 cycles=7776 compute=5184 write=2376 input_wait=0
+FRAME 4 PASS syndrome=1 iter=4 cycles=30456 compute=20736 write=9504 input_wait=0
+FRAME 5 PASS syndrome=0 iter=1 cycles=7776 compute=5184 write=2376 input_wait=0
+ALL_PASS: reset, 6 bit-exact frames, and board ROM replay
+$finish called at time : 927550 ns : File "<work-dir>/tb_qc_ldpc.sv" Line 90
+exit
+INFO: [Common 17-206] Exiting xsim at Fri Nov 27 12:07:49 2026...

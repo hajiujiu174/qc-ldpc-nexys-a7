@@ -1,0 +1,53 @@
+#-----------------------------------------------------------
+# Vivado v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Fri Nov 27 13:56:22 2026
+# Process ID         : <process-id>
+# Current directory  : <work-dir>
+# Command line       : vivado.exe -mode batch -source program.tcl -nojournal -log program.log -tclargs 7186 <board-serial> FA7C3FBA6FC8ACCD6E47EDDD926F49E4058C7DF2F3BEE86896D854E0D7F60719
+# Log file           : <work-dir>/program.log
+# Journal file       :
+# Running On         : <host>
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : Intel(R) Core(TM) i7-14650HX
+# CPU Frequency      : 2419 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 24
+# Host memory        : 34124 MB
+# Swap memory        : 9673 MB
+# Total Virtual      : 43798 MB
+# Available Virtual  : 3698 MB
+#-----------------------------------------------------------
+source program.tcl
+# lassign $argv port serial sha256
+# set_param labtools.enable_cs_server false
+# open_hw_manager
+# connect_hw_server -url TCP:127.0.0.1:$port
+INFO: [Labtools 27-2285] Connecting to hw_server url TCP:127.0.0.1:7186
+# set targets [get_hw_targets -quiet]
+# if {[llength $targets] != 1 || ($serial ne "-" && ![string match -nocase */$serial [lindex $targets 0]])} {
+#     error "Expected one matching JTAG cable, found $targets"
+# }
+# open_hw_target [lindex $targets 0]
+INFO: [Labtoolstcl 44-466] Opening hw_target 127.0.0.1:7186/xilinx_tcf/Digilent/<board-serial>
+# set fpgas [get_hw_devices -quiet xc7a100t*]
+# if {[llength $fpgas] != 1} {error "Expected one XC7A100T FPGA, found $fpgas"}
+# set dev [lindex $fpgas 0]
+# current_hw_device $dev
+# set_property PROGRAM.FILE [file normalize image.bit] $dev
+# program_hw_devices $dev
+INFO: [Labtools 27-3164] End of startup status: HIGH
+# refresh_hw_device $dev
+INFO: [Labtools 27-1434] Device xc7a100t (JTAG device index = 0) is programmed with a design that has no supported debug core(s) in it.
+# set done [get_property REGISTER.CONFIG_STATUS.BIT14_DONE_PIN $dev]
+# if {$done ne "1"} {error "FPGA did not assert DONE"}
+# puts "QC_JTAG_PROGRAMMED $dev DONE=$done SHA256=$sha256"
+QC_JTAG_PROGRAMMED xc7a100t_0 DONE=1 SHA256=FA7C3FBA6FC8ACCD6E47EDDD926F49E4058C7DF2F3BEE86896D854E0D7F60719
+# close_hw_target
+INFO: [Labtoolstcl 44-464] Closing hw_target 127.0.0.1:7186/xilinx_tcf/Digilent/<board-serial>
+# disconnect_hw_server
+# close_hw_manager
+INFO: [Common 17-206] Exiting Vivado at Fri Nov 27 13:56:41 2026...

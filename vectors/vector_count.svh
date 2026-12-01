@@ -1,0 +1,1 @@
+`define QC_VECTOR_COUNT 6

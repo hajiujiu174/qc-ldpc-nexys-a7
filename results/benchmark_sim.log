@@ -1,0 +1,37 @@
+#-----------------------------------------------------------
+# xsim v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:35:27 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Fri Nov 27 13:51:05 2026
+# Process ID         : <process-id>
+# Current directory  : <work-dir>
+# Command line       : xsim.exe -mode tcl -source {xsim.dir/qc_benchmark_sim/xsim_script.tcl}
+# Log file           : <work-dir>/xsim.log
+# Journal file       : <work-dir>\xsim.jou
+# Running On         : <host>
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : Intel(R) Core(TM) i7-14650HX
+# CPU Frequency      : 2419 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 24
+# Host memory        : 34124 MB
+# Swap memory        : 8589 MB
+# Total Virtual      : 42714 MB
+# Available Virtual  : 3417 MB
+#-----------------------------------------------------------
+source xsim.dir/qc_benchmark_sim/xsim_script.tcl
+# xsim {qc_benchmark_sim} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+BENCH_SIM frame=0 core_sum=15984 latency_sum=15988 start_span=8425 batch_span=16849
+BENCH_SIM frame=1 core_sum=15984 latency_sum=15988 start_span=8425 batch_span=16849
+BENCH_SIM frame=2 core_sum=46224 latency_sum=46228 start_span=23545 batch_span=47089
+BENCH_SIM frame=3 core_sum=15984 latency_sum=15988 start_span=8425 batch_span=16849
+BENCH_SIM frame=4 core_sum=61344 latency_sum=61348 start_span=31105 batch_span=62209
+BENCH_SIM frame=5 core_sum=15984 latency_sum=15988 start_span=8425 batch_span=16849
+BENCH_SIM_PASS
+$finish called at time : 1983480 ns : File "<work-dir>/tb_benchmark.sv" Line 57
+exit
+INFO: [Common 17-206] Exiting xsim at Fri Nov 27 13:51:08 2026...
